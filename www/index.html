@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Clínica veterinaria Carlitos &amp; Snoopy</title>
+	<!-- Enlaces a Bootstrap e iconos -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+	<link href="css/app.css" rel="stylesheet">
+	<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+	<!-- ============================================================ MENÚ -->
+	<nav class="navbar navbar-expand-lg bg-success sticky-top shadow-sm" data-bs-theme="dark">
+		<div class="container">
+			<a class="navbar-brand fw-bold" href="#" data-inicio><i class="bi bi-hospital me-1"></i>Carlitos &amp; Snoopy</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+				aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="menu">
+				<ul class="navbar-nav ms-auto">
+				<li class="nav-item">
+					<a class="nav-link" href="#" data-inicio><i class="bi bi-house-door me-1"></i>Inicio</a>
+				</li>
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-menu-tabla="propietarios">
+						<i class="bi bi-person-vcard me-1"></i>Propietarios
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<li><a class="dropdown-item" href="#" data-tabla="propietarios" data-op="listado"><i class="bi bi-list-ul me-2"></i>Listado completo</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="propietarios" data-op="filtrar"><i class="bi bi-funnel me-2"></i>Listado con filtros</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="propietarios" data-op="consulta"><i class="bi bi-search me-2"></i>Consultar</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li><a class="dropdown-item" href="#" data-tabla="propietarios" data-op="alta"><i class="bi bi-plus-circle me-2"></i>Nueva alta</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="propietarios" data-op="modificar"><i class="bi bi-pencil-square me-2"></i>Modificar</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="propietarios" data-op="borrar"><i class="bi bi-trash me-2"></i>Borrar</a></li>
+					</ul>
+				</li>
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-menu-tabla="mascotas">
+						<i class="bi bi-heart-pulse me-1"></i>Mascotas
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<li><a class="dropdown-item" href="#" data-tabla="mascotas" data-op="listado"><i class="bi bi-list-ul me-2"></i>Listado completo</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="mascotas" data-op="filtrar"><i class="bi bi-funnel me-2"></i>Listado con filtros</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="mascotas" data-op="consulta"><i class="bi bi-search me-2"></i>Consultar</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li><a class="dropdown-item" href="#" data-tabla="mascotas" data-op="alta"><i class="bi bi-plus-circle me-2"></i>Nueva alta</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="mascotas" data-op="modificar"><i class="bi bi-pencil-square me-2"></i>Modificar</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="mascotas" data-op="borrar"><i class="bi bi-trash me-2"></i>Borrar</a></li>
+					</ul>
+				</li>
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-menu-tabla="veterinarios">
+						<i class="bi bi-person-badge me-1"></i>Veterinarios
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<li><a class="dropdown-item" href="#" data-tabla="veterinarios" data-op="listado"><i class="bi bi-list-ul me-2"></i>Listado completo</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="veterinarios" data-op="filtrar"><i class="bi bi-funnel me-2"></i>Listado con filtros</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="veterinarios" data-op="consulta"><i class="bi bi-search me-2"></i>Consultar</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li><a class="dropdown-item" href="#" data-tabla="veterinarios" data-op="alta"><i class="bi bi-plus-circle me-2"></i>Nueva alta</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="veterinarios" data-op="modificar"><i class="bi bi-pencil-square me-2"></i>Modificar</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="veterinarios" data-op="borrar"><i class="bi bi-trash me-2"></i>Borrar</a></li>
+					</ul>
+				</li>
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-menu-tabla="citas">
+						<i class="bi bi-calendar-check me-1"></i>Citas
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<li><a class="dropdown-item" href="#" data-tabla="citas" data-op="listado"><i class="bi bi-list-ul me-2"></i>Listado completo</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="citas" data-op="filtrar"><i class="bi bi-funnel me-2"></i>Listado con filtros</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="citas" data-op="consulta"><i class="bi bi-search me-2"></i>Consultar</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li><a class="dropdown-item" href="#" data-tabla="citas" data-op="alta"><i class="bi bi-plus-circle me-2"></i>Nueva alta</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="citas" data-op="modificar"><i class="bi bi-pencil-square me-2"></i>Modificar</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="citas" data-op="borrar"><i class="bi bi-trash me-2"></i>Borrar</a></li>
+					</ul>
+				</li>
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-menu-tabla="catalogos">
+						<i class="bi bi-journal-bookmark me-1"></i>Catálogos
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<li><a class="dropdown-item" href="#" data-tabla="tipos_socio" data-op="listado"><i class="bi bi-award me-2"></i>Tipos de socio</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="especies" data-op="listado"><i class="bi bi-tags me-2"></i>Especies</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="especialidades" data-op="listado"><i class="bi bi-clipboard2-pulse me-2"></i>Especialidades</a></li>
+						<li><a class="dropdown-item" href="#" data-tabla="servicios" data-op="listado"><i class="bi bi-bandaid me-2"></i>Servicios</a></li>
+					</ul>
+				</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<main id="contenido" class="container py-4 flex-grow-1">
+
+		<!-- ======================================================== INICIO -->
+		<section id="inicio" class="d-none">
+			<div class="hero rounded-4 p-4 p-md-5 mb-4 text-white">
+				<h1 class="display-6 fw-bold mb-2">Clínica veterinaria Carlitos &amp; Snoopy</h1>
+				<p class="lead mb-4">Gestión de propietarios, mascotas, veterinarios y citas.</p>
+				<div class="d-flex flex-wrap gap-2">
+					<button type="button" class="btn btn-light" data-tabla="citas" data-op="alta"><i class="bi bi-calendar-plus me-1"></i>Nueva cita</button>
+					<button type="button" class="btn btn-outline-light" data-tabla="mascotas" data-op="alta"><i class="bi bi-plus-circle me-1"></i>Nueva mascota</button>
+					<button type="button" class="btn btn-outline-light" data-tabla="propietarios" data-op="consulta"><i class="bi bi-search me-1"></i>Buscar propietario</button>
+				</div>
+			</div>
+			<h2 class="h5 mb-3">Gestión</h2>
+			<div class="row g-3 mb-4" id="tarjetasInicio"></div>
+			<div class="row g-4">
+				<div class="col-lg-8">
+					<h2 class="h5 mb-3">Próximas citas pendientes</h2>
+					<div id="proximasCitas"></div>
+				</div>
+				<div class="col-lg-4">
+					<h2 class="h5 mb-3">Catálogos</h2>
+					<div class="list-group shadow-sm" id="catalogosInicio"></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================================ CABECERA DE UNA TABLA -->
+		<section id="cabeceraTabla" class="d-none">
+			<nav aria-label="Ruta">
+				<ol class="breadcrumb small mb-2" id="migas"></ol>
+			</nav>
+			<h1 class="h3 mb-3" id="tituloPagina"></h1>
+			<ul class="nav nav-pills submenu mb-4 flex-nowrap overflow-auto" id="submenu"></ul>
+		</section>
+
+		<!-- Mensajes de resultado y de error -->
+		<div id="avisos"></div>
+
+		<!-- ======================================================= FORMULARIOS -->
+
+		<!-- Buscar un registro por un campo (consulta y modificación) -->
+		<form class="card card-body shadow-sm mb-4 d-none" name="frmBuscar" id="frmBuscar" role="search" novalidate>
+			<div class="row g-2 align-items-end">
+				<div class="col-sm-4 col-lg-3">
+					<label class="form-label" for="lstBuscarPor">Buscar por</label>
+					<select class="form-select" name="lstBuscarPor" id="lstBuscarPor"></select>
+				</div>
+				<div class="col-sm-8 col-lg-6">
+					<label class="form-label" for="txtBuscar">Texto a buscar</label>
+					<input class="form-control" type="search" name="txtBuscar" id="txtBuscar"
+						placeholder="Escribe todo o parte del valor">
+				</div>
+				<div class="col-lg-3 d-grid">
+					<button class="btn btn-success" type="submit" name="btnBuscar" id="btnBuscar"><i class="bi bi-search me-1"></i>Buscar</button>
+				</div>
+			</div>
+		</form>
+
+		<!-- Alta y modificación (los campos se generan según la tabla) -->
+		<form class="card card-body shadow-sm d-none" name="frmRegistro" id="frmRegistro" novalidate>
+			<input type="hidden" name="txtIdRegistro" id="txtIdRegistro">
+			<p class="small text-body-secondary">Los campos con <span class="text-danger">*</span> son obligatorios.</p>
+			<div class="row g-3" id="camposRegistro"></div>
+			<div class="row g-3 mt-0">
+				<div class="col-12">
+					<label class="form-label" for="fileImagen">Imagen <span class="text-danger" id="marcaImagen">*</span></label>
+					<div class="d-flex gap-3 align-items-start">
+						<img id="vistaPrevia" src="img/sin-imagen.png" alt="Vista previa" class="miniatura-grande rounded border">
+						<div class="flex-grow-1">
+							<input type="file" class="form-control" name="fileImagen" id="fileImagen"
+								accept="image/jpeg,image/png,image/webp,image/gif">
+							<div class="form-text" id="ayudaImagen"></div>
+							<div class="invalid-feedback" id="err_imagen"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+				<button type="submit" class="btn btn-success" name="btnGuardar" id="btnGuardar"><i class="bi bi-check-lg me-1"></i><span>Guardar</span></button>
+				<button type="button" class="btn btn-outline-secondary" name="btnCancelarRegistro" id="btnCancelarRegistro">Cancelar</button>
+			</div>
+		</form>
+
+		<!-- Listado parametrizado (los filtros se generan según la tabla) -->
+		<form class="card card-body shadow-sm mb-4 d-none" name="frmFiltrar" id="frmFiltrar" novalidate>
+			<h2 class="h6 mb-3"><i class="bi bi-funnel me-1"></i>Condiciones
+				<span class="fw-normal text-body-secondary small">(se aplican todas a la vez; deja en blanco las que no quieras usar)</span></h2>
+			<div class="row g-3" id="camposFiltro"></div>
+			<div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+				<button class="btn btn-success" type="submit" name="btnAplicarFiltros" id="btnAplicarFiltros"><i class="bi bi-funnel me-1"></i>Aplicar filtros</button>
+				<button class="btn btn-outline-secondary" type="button" name="btnQuitarFiltros" id="btnQuitarFiltros">Quitar filtros</button>
+			</div>
+		</form>
+
+		<!-- Borrado: elegir el registro de tres maneras -->
+		<section id="opcionesBorrar" class="d-none">
+			<p class="text-body-secondary">Indica qué registro quieres borrar. En el paso siguiente podrás revisarlo antes de confirmar.</p>
+			<div class="row g-3">
+				<div class="col-md-6 col-lg-4">
+					<form class="card card-body h-100 shadow-sm" name="frmBorrarId" id="frmBorrarId" novalidate>
+						<h2 class="h6"><i class="bi bi-hash me-1"></i>Por ID (clave primaria)</h2>
+						<label class="form-label" for="txtBorrarId">ID</label>
+						<input class="form-control mb-3" type="number" min="1" step="1" name="txtBorrarId" id="txtBorrarId">
+						<button class="btn btn-outline-danger mt-auto" type="submit">Buscar para borrar</button>
+					</form>
+				</div>
+				<div class="col-md-6 col-lg-4" id="bloqueBorrarClave">
+					<form class="card card-body h-100 shadow-sm" name="frmBorrarClave" id="frmBorrarClave" novalidate>
+						<h2 class="h6"><i class="bi bi-key me-1"></i>Por <span id="tituloBorrarClave"></span></h2>
+						<label class="form-label" for="txtBorrarClave" id="lblBorrarClave"></label>
+						<input class="form-control mb-3" type="text" name="txtBorrarClave" id="txtBorrarClave">
+						<button class="btn btn-outline-danger mt-auto" type="submit">Buscar para borrar</button>
+					</form>
+				</div>
+				<div class="col-md-12 col-lg-4">
+					<form class="card card-body h-100 shadow-sm" name="frmBorrarLista" id="frmBorrarLista" novalidate>
+						<h2 class="h6"><i class="bi bi-list-ul me-1"></i>Eligiéndolo de la lista</h2>
+						<label class="form-label" for="lstBorrar" id="lblBorrarLista">Registro</label>
+						<select class="form-select mb-3" name="lstBorrar" id="lstBorrar"></select>
+						<button class="btn btn-outline-danger mt-auto" type="submit">Buscar para borrar</button>
+					</form>
+				</div>
+			</div>
+		</section>
+
+		<!-- Resultados -->
+		<div id="resultadoBusqueda"></div>
+		<div id="listados"></div>
+	</main>
+
+	<footer class="bg-body-tertiary border-top py-3 mt-auto">
+		<div class="container small text-body-secondary d-flex flex-wrap justify-content-between gap-2">
+			<span>Clínica veterinaria Carlitos &amp; Snoopy · Aplicación de página única (SPA) · 2º DAM</span>
+			<span>HTML + Bootstrap + JavaScript · Backend PHP</span>
+		</div>
+	</footer>
+
+	<script src="js/ajax.js"></script>
+	<script src="js/objetos.js"></script>
+	<script src="js/codigo.js"></script>
+</body>
+
+</html>
